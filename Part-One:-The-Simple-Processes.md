@@ -3,6 +3,7 @@ The first part of this tutorial handles the basic procedures that are needed to 
 The code will be improved in Part 2 to be slightly more modular and more extendable before designing the administration panel and adding new features. This section's code is kept almost entirely procedural for the purpose of understanding the basic concepts used to set up the comments box.
 
 ### Code at the end of this section
+#### comments.php
 ```HTML+PHP
 <?php
 
@@ -116,6 +117,7 @@ function comments_main() {
 
 // admin panel
 function comments_admin() {
+  // to be implemented...
 }
 
 ?>
