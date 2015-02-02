@@ -1,12 +1,61 @@
 The second part of this tutorial involves solidifying the codebase and employing some better programming practices to ensure that the code can be read, modified and maintained more efficiently. This involves separating certain bits of logic into a class. We will also do some basic validation and filtering on the comments to prevent unsafe content being injected into the comments files.
 
-## Creating a Comment class
-Create a file in the plugins/comments folder called comment.class.php. This will be where the lions share of this part will take place.
+## How we will tidy the code
+In the comments.php file, we want to minimize the amount of code used whilst keeping it expressive and easy to understand/debug. To do this, we will create a Comment class that will house a number of methods (functions) which will perform exactly the jobs that were done before. The new comments_main function will look like this:
+
+```php
+// main display
+function comments_main() {
+  // ensure that the class is loaded
+  require_once(COMMENTSPLUGINPATH . 'comment.class.php');
+
+  // useful variables
+  $slug = get_page_slug(false);
+  $file = COMMENTSDATAPATH . $slug . '.xml';
+
+  // first, display the comments box
+  Comment::displayCommentsBox();
+
+  // now process the form if it has been submitted
+  if (!empty($_POST['submitComment'])) Comment::addComment($slug, $_POST);
+
+  // finally, display the comments
+  Comment::displayComments($slug);
+}
+```
+
+See how each of the major steps has been encapsulated in a method, but the step-by-step procedure is still clear? We've also not polluted the global namespace with lots of global helper functions. This is one of the major benefits of using classes to help structure the code.
+
+## Creating the `Comment` class
+Create a file in the plugins/comments folder called `comment.class.php`. This will be where the lion's share of this section will take place.
 
 ### Basic skeleton
+So according to what has been shown above, we need to implement the following (public) methods in the class:
+
 #### comment.class.php
+```php
+<?php
+
+class Comment {
+  // == STATIC ==
+  // display the comments html box
+  public static function displayCommentsBox() {
+    // ...
+  }
+
+  // given a slug and comment data, append that comment to the existing ones
+  public static function addComment($slug, array $data) {
+    // ...
+  }
+
+  // given a slug, display the comments for that page
+  public static function displayComments($slug) {
+    // ...
+  }
+}
 ```
-```
+
+We will create a lot of private helper methods along the way to implement these procedures.
 
 ### (Private) Helper methods
 
