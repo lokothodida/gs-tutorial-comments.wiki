@@ -318,7 +318,7 @@ public static function getComments($slug) {
 ...
 ```
 
-#### `displayComment()`
+##### `displayComment()`
 
 This helper method is almost identical to the code we had before, except because we are using an object with publicly accessible methods instead of an array, we have changed the the code slightly.
 
@@ -337,11 +337,53 @@ public static function displayComment(Comment $comment) {
 ...
 ```
 
-### (Private) Helper methods
+#### Dynamic methods
 
-### Dynamic methods
+An array will hold the data for an individual comment, but we will use a public getter function to retrieve the information.
 
-## Using the Comment class
+```html+php
+...
+// == DYNAMIC ==
+// PROPERTIES
+private $data = array();
+...
+```
+
+##### `__construct()`
+
+The constructor will initialize the `$data` array with the content from the SimpleXML node.
+
+```html+php
+...
+// initialization
+public function __construct(SimpleXMLElement $node) {
+  $this->data['author']  = $node->author;
+  $this->data['pubdate'] = $node->pubdate;
+  $this->data['content'] = $node->content;
+}
+...
+``` 
+
+##### `get()`
+
+The getter will call information from the `$data` array if the array key exists, otherwise it will give a null value. We will also have a `$return` flag so that by default `get()` will echo the value, but with `$return` set to true, it returns it.
+
+```html+php
+...
+// echos (or returns) comment data
+public function get($field, $return = false) {
+  $content = isset($this->data[$field]) ? $this->data[$field] : null;
+
+  if ($return) {
+    return $content;
+  } else {
+    echo $content;
+  }
+}
+...
+```
+
+This will make the code forward compatible with possible changes in the future (this will prevent you from getting 'Unidentified Index' errors from the `$data` array).
 
 ### Code at the end of this section
 #### comments.php
