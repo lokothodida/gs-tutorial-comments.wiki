@@ -130,7 +130,7 @@ public static function addComment($slug, array $data) {
   list($succ, $msg) = self::createDataDirectory();
 
   // create the comments file (if need be, and if possible)
-  if ($succ) list($succ, $msg, $file) = self::createCommentsFile($slug);
+  if ($succ) list($succ, $msg, $file, $xml) = self::createCommentsFile($slug);
   ...
 }
 ...
@@ -146,7 +146,7 @@ public static function addComment($slug, array $data) {
   list($succ, $msg) = self::createDataDirectory();
 
   // create the comments file (if need be, and if possible)
-  if ($succ) list($succ, $msg, $file) = self::createCommentsFile($slug);
+  if ($succ) list($succ, $msg, $file, $xml) = self::createCommentsFile($slug);
 
   // open the comments file and add the comment as a node
   if ($succ) {
@@ -182,12 +182,10 @@ public static function addComment($slug, array $data) {
   list($succ, $msg) = self::createDataDirectory();
 
   // create the comments file (if need be, and if possible)
-  if ($succ) list($succ, $msg, $file) = self::createCommentsFile($slug);
+  if ($succ) list($succ, $msg, $file, $xml) = self::createCommentsFile($slug);
 
   // open the comments file and add the comment as a node
   if ($succ) {
-    $xml = new SimpleXMLExtended($file, 0, true);
-
     // comment node
     $comment = $xml->addChild('comment');
     $comment->author = $_POST['author'];
@@ -202,9 +200,7 @@ public static function addComment($slug, array $data) {
     }
   }
   
-  return array(
-    'success' => $succ,
-    'message' => $msg);
+  return array($succ, $msg);
 }
 ...
 ```
@@ -230,9 +226,7 @@ The procedure is relatively straightforward and self-explanatory. Check if the f
       }
     }
 
-    return array(
-      'success' => $succ,
-      'message' => $msg);
+    return array($succ, $msg);
   }
 ...
 ```
@@ -261,9 +255,7 @@ This is also rather self-explanatory and borrows code from before. Using the pro
       }
     }
 
-    return array(
-      'success' => $succ,
-      'message' => $msg);
+    return array($succ, $msg, $file, $xml);
   }
 ...
 ```
@@ -460,7 +452,7 @@ class Comment {
     list($succ, $msg) = self::createDataDirectory();
 
     // create the comments file (if need be, and if possible)
-    if ($succ) list($succ, $msg, $file) = self::createCommentsFile($slug);
+    if ($succ) list($succ, $msg, $file, $xml) = self::createCommentsFile($slug);
 
     // open the comments file and add the comment as a node
     if ($succ) {
@@ -480,9 +472,7 @@ class Comment {
       }
     }
     
-    return array(
-      'success' => $succ,
-      'message' => $msg);
+    return array($succ, $msg);
   }
 
   // display comments box
@@ -540,9 +530,7 @@ class Comment {
       }
     }
 
-    return array(
-      'success' => $succ,
-      'message' => $msg);
+    return array($succ, $msg);
   }
 
   // create a file to store comments in
@@ -563,9 +551,7 @@ class Comment {
       }
     }
 
-    return array(
-      'success' => $succ,
-      'message' => $msg);
+    return array($succ, $msg, $file, $xml);
   }
 
   // get comments for a particular page
