@@ -10,17 +10,14 @@ The code will be improved in Part 2 to be slightly more modular and more extenda
 // get correct id for plugin
 $thisfile = basename(__FILE__, '.php');
 
-// load the language file (with en_US by default if there is no translation for the active language)
-i18n_merge($thisfile) || i18n_merge($thisfile, 'en_US');
-
 // register the plugin
 register_plugin(
   $thisfile,
-  i18n_r('comments/PLUGIN_TITLE'),
+  'Comments',
   '0.1',
-  'Lawrence Okoth-Odida',
-  'https://github.com/lokothodida',
-  i18n_r('comments/PLUGIN_DESCRIPTION'),
+  'Your Name',
+  'https://your-website-url.com',
+  'Display comments on the website',
   'pages',            // for ease, we will access the back-end from the 'Pages' page
   'comments_admin'    // function we will define below for the back-end
 );
@@ -31,7 +28,7 @@ define('COMMENTSDATAPATH', GSDATAOTHERPATH . 'comments/');   // path to data fol
 define('COMMENTSADMINURL', 'load.php?id=comments');          // admin panel url
 
 // add admin panel sidebar link
-add_action('pages-sidebar', 'createSideMenu', array($thisfile, i18n_r('comments/MANAGE_COMMENTS')));
+add_action('pages-sidebar', 'createSideMenu', array($thisfile, 'Manage Comments'));
 
 // front-end hook (runs at the bottom of the content)
 add_action('content-bottom', 'comments_main');
@@ -86,7 +83,7 @@ function comments_main() {
   if (file_exists($file)) {
     // parse the xml file and add the data to the comments array buffer
     $xml = new SimpleXMLExtended($file, 0, true);
-    
+
     foreach ($xml as $comment) {
       $comments[] = array(
         'author' => $comment->author,
@@ -119,6 +116,4 @@ function comments_main() {
 function comments_admin() {
   // to be implemented...
 }
-
-?>
 ```
